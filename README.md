@@ -15,7 +15,7 @@ Most security review is either a spreadsheet nobody updates or a paid platform t
 
 <img src="docs/screenshots/cli-scan.svg" alt="tenantaudit scan output" width="750">
 
-[View a full sample HTML report](https://htmlpreview.github.io/?https://github.com/Devin19910/-tenantaudit/blob/main/docs/sample-report.html) — real output from the demo tenant, not a mockup. The CLI can also export the same report as a clean, shareable PDF (`--pdf report.pdf`).
+[View a full sample HTML report](https://htmlpreview.github.io/?https://github.com/Devin19910/tenantaudit/blob/main/docs/sample-report.html) — real output from the demo tenant, not a mockup. The CLI can also export the same report as a clean, shareable PDF (`--pdf report.pdf`).
 
 ## Architecture
 
@@ -37,7 +37,7 @@ Every check is a small, independent function that takes a `TenantSource` and ret
 ## Quickstart (no real tenant required)
 
 ```bash
-git clone https://github.com/Devin19910/-tenantaudit.git
+git clone https://github.com/Devin19910/tenantaudit.git
 cd tenantaudit
 docker-compose up
 # then: curl http://localhost:8000/audit/report
