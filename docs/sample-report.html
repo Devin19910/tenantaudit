@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>TenantAudit Report — demo.local (synthetic)</title>
+<style>
+  body { font-family: -apple-system, Arial, sans-serif; max-width: 860px; margin: 40px auto; color: #1a1a1a; }
+  .grade-band { display: flex; align-items: center; gap: 24px; padding: 24px; border-radius: 10px;
+                background: #a111a; border: 1px solid #a1155; margin-bottom: 32px; }
+  .grade { font-size: 56px; font-weight: 800; color: #a11; }
+  .grade-meta { font-size: 14px; color: #444; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; table-layout: fixed; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; font-size: 12px; vertical-align: top; }
+  th { background: #f5f5f5; text-transform: uppercase; font-size: 11px; letter-spacing: 0.04em; color: #666; }
+  th:nth-child(1), td:nth-child(1) { width: 9%; }
+  th:nth-child(2), td:nth-child(2) { width: 27%; }
+  th:nth-child(3), td:nth-child(3) { width: 30%; }
+  th:nth-child(4), td:nth-child(4) { width: 34%; }
+  tr { page-break-inside: avoid; }
+  .sev { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+  .sev-critical { background: #fde0e0; color: #a11; }
+  .sev-high { background: #fde8d0; color: #a55a00; }
+  .sev-medium { background: #fdf3c0; color: #8a6d00; }
+  .sev-low { background: #e2f0e5; color: #1a6b2e; }
+  .remediation { color: #444; font-style: italic; }
+  .no-findings { padding: 20px; background: #e2f0e5; border-radius: 8px; color: #1a6b2e; }
+</style>
+</head>
+<body>
+  <h1>TenantAudit Report</h1>
+  <p style="color:#666">demo.local (synthetic)</p>
+
+  <div class="grade-band">
+    <div class="grade">F</div>
+    <div class="grade-meta">
+      Risk score: <strong>64</strong><br>
+      6 finding(s) across 4 checks
+    </div>
+  </div>
+
+  
+  <table>
+    <tr><th>Severity</th><th>Finding</th><th>Detail</th><th>Remediation</th></tr>
+    
+    <tr>
+      <td><span class="sev sev-critical">critical</span></td>
+      <td><strong>'Mail Insights Connector' holds broad write/delete permissions</strong></td>
+      <td>Flagged scopes: Mail.ReadWrite</td>
+      <td class="remediation">Confirm with the vendor why 'Mail Insights Connector' needs these scopes. If it only needs read access, request the app owner narrow the permission request.</td>
+    </tr>
+    
+    <tr>
+      <td><span class="sev sev-high">high</span></td>
+      <td><strong>DMARC policy is monitor-only (p=none)</strong></td>
+      <td>Current record: v=DMARC1; p=none; rua=mailto:dmarc@demo.local</td>
+      <td class="remediation">Review DMARC aggregate reports to confirm all legitimate senders pass, then move the policy to p=quarantine and eventually p=reject. Monitor-only means spoofed mail that fails every check still gets delivered.</td>
+    </tr>
+    
+    <tr>
+      <td><span class="sev sev-high">high</span></td>
+      <td><strong>Disabled account 'sam.okafor@demo.local' still holds an active permission</strong></td>
+      <td>Sam Okafor is disabled but still shows an active role/resource assignment.</td>
+      <td class="remediation">Run a full access review for this account — group-based offboarding often misses direct resource permissions. See IdentityOps' orphaned-access scanner for an automated fix to this exact gap.</td>
+    </tr>
+    
+    <tr>
+      <td><span class="sev sev-medium">medium</span></td>
+      <td><strong>SPF set to softfail (~all), not hardfail (-all)</strong></td>
+      <td>Current record: v=spf1 include:_spf.example.com ~all</td>
+      <td class="remediation">Once all legitimate senders are confirmed in the record, change ~all to -all so unauthorized senders are rejected rather than just flagged.</td>
+    </tr>
+    
+    <tr>
+      <td><span class="sev sev-medium">medium</span></td>
+      <td><strong>'QuickInvoice' is in active use with no SSO configured</strong></td>
+      <td>Granted scopes: User.Read</td>
+      <td class="remediation">Confirm whether 'QuickInvoice' supports SAML/OIDC SSO and configure it, or confirm with the app owner whether this tool is still needed.</td>
+    </tr>
+    
+    <tr>
+      <td><span class="sev sev-medium">medium</span></td>
+      <td><strong>'Mail Insights Connector' is in active use with no SSO configured</strong></td>
+      <td>Granted scopes: Mail.ReadWrite, User.Read</td>
+      <td class="remediation">Confirm whether 'Mail Insights Connector' supports SAML/OIDC SSO and configure it, or confirm with the app owner whether this tool is still needed.</td>
+    </tr>
+    
+  </table>
+  
+</body>
+</html>

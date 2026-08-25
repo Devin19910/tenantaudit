@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>TenantAudit Report — {{ report.tenant_label }}</title>
+<style>
+  body { font-family: -apple-system, Arial, sans-serif; max-width: 860px; margin: 40px auto; color: #1a1a1a; }
+  .grade-band { display: flex; align-items: center; gap: 24px; padding: 24px; border-radius: 10px;
+                background: {{ grade_color }}1a; border: 1px solid {{ grade_color }}55; margin-bottom: 32px; }
+  .grade { font-size: 56px; font-weight: 800; color: {{ grade_color }}; }
+  .grade-meta { font-size: 14px; color: #444; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; table-layout: fixed; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e5e5; font-size: 12px; vertical-align: top; }
+  th { background: #f5f5f5; text-transform: uppercase; font-size: 11px; letter-spacing: 0.04em; color: #666; }
+  th:nth-child(1), td:nth-child(1) { width: 9%; }
+  th:nth-child(2), td:nth-child(2) { width: 27%; }
+  th:nth-child(3), td:nth-child(3) { width: 30%; }
+  th:nth-child(4), td:nth-child(4) { width: 34%; }
+  tr { page-break-inside: avoid; }
+  .sev { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+  .sev-critical { background: #fde0e0; color: #a11; }
+  .sev-high { background: #fde8d0; color: #a55a00; }
+  .sev-medium { background: #fdf3c0; color: #8a6d00; }
+  .sev-low { background: #e2f0e5; color: #1a6b2e; }
+  .remediation { color: #444; font-style: italic; }
+  .no-findings { padding: 20px; background: #e2f0e5; border-radius: 8px; color: #1a6b2e; }
+</style>
+</head>
+<body>
+  <h1>TenantAudit Report</h1>
+  <p style="color:#666">{{ report.tenant_label }}</p>
+
+  <div class="grade-band">
+    <div class="grade">{{ report.grade }}</div>
+    <div class="grade-meta">
+      Risk score: <strong>{{ report.score }}</strong><br>
+      {{ report.findings|length }} finding(s) across {{ check_count }} checks
+    </div>
+  </div>
+
+  {% if report.findings %}
+  <table>
+    <tr><th>Severity</th><th>Finding</th><th>Detail</th><th>Remediation</th></tr>
+    {% for f in report.findings %}
+    <tr>
+      <td><span class="sev sev-{{ f.severity.value }}">{{ f.severity.value }}</span></td>
+      <td><strong>{{ f.title }}</strong></td>
+      <td>{{ f.detail }}</td>
+      <td class="remediation">{{ f.remediation }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <div class="no-findings">No findings — every check passed.</div>
+  {% endif %}
+</body>
+</html>

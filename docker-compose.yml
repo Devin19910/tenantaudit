@@ -1,0 +1,7 @@
+services:
+  tenantaudit-demo:
+    build: .
+    ports:
+      - "8000:8000"
+    # Runs entirely against the built-in synthetic demo tenant — no credentials needed.
+    # Visit http://localhost:8000/audit/report after `docker-compose up`.
