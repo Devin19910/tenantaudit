@@ -15,21 +15,21 @@ Most security review is either a spreadsheet nobody updates or a paid platform t
 
 <img src="docs/screenshots/cli-scan.svg" alt="tenantaudit scan output" width="750">
 
-[View a full sample HTML report](https://htmlpreview.github.io/?https://github.com/Devin19910/tenantaudit/blob/main/docs/sample-report.html) — real output from the demo tenant, not a mockup. The CLI can also export the same report as a clean, shareable PDF (`--pdf report.pdf`).
+[View a full sample HTML report](https://htmlpreview.github.io/?https://github.com/Devin19910/-tenantaudit/blob/main/docs/sample-report.html) — real output from the demo tenant, not a mockup. The CLI can also export the same report as a clean, shareable PDF (`--pdf report.pdf`).
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    A[TenantSource] --> B[email_auth]
-    A --> C[sso_inventory]
-    A --> D[overprivileged_apps]
-    A --> E[stale_accounts]
-    B --> F[scoring.run_audit]
-    C --> F
-    D --> F
-    E --> F
-    F --> G[HTML / PDF / JSON report]
+    Source[TenantSource] --> EmailAuth[email_auth]
+    Source --> SsoInventory[sso_inventory]
+    Source --> Overprivileged[overprivileged_apps]
+    Source --> StaleAccounts[stale_accounts]
+    EmailAuth --> Scoring[run_audit]
+    SsoInventory --> Scoring
+    Overprivileged --> Scoring
+    StaleAccounts --> Scoring
+    Scoring --> Report[HTML, PDF, or JSON report]
 ```
 
 Every check is a small, independent function that takes a `TenantSource` and returns a list of findings — adding a new check means writing one function and registering it in `scoring.ALL_CHECKS`, nothing else changes.
@@ -37,7 +37,7 @@ Every check is a small, independent function that takes a `TenantSource` and ret
 ## Quickstart (no real tenant required)
 
 ```bash
-git clone https://github.com/Devin19910/tenantaudit.git
+git clone https://github.com/Devin19910/-tenantaudit.git
 cd tenantaudit
 docker-compose up
 # then: curl http://localhost:8000/audit/report
